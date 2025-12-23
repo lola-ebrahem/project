@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Study Session</title>
+  <link rel="stylesheet" href="/css/add new.css">
+  <link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+</head>
+<body>
+  <header class="w-100">
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dasboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</header>
+  <h1>Add New Study Session</h1>
+<div class="form">
+  <form action="submit_session.html" method="POST">
+    <label for="day">Day:</label>
+    <input type="text" id="day" name="day" required><br><br>
+
+    <label for="subject">Subject:</label>
+    <input type="text" id="subject" name="subject" required><br><br>
+
+    <label for="start_time">Start Time:</label>
+    <input type="time" id="start_time" name="start_time" required><br><br>
+
+    <label for="end_time">End Time:</label>
+    <input type="time" id="end_time" name="end_time" required><br><br>
+
+    <label for="notes">Notes:</label>
+    <textarea id="notes" name="notes" rows="4" cols="50"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+    <script src="/Bootstrap/bootstrap.bundle.min.js"></script>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/dasborad.css">
+  <link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+   <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dasboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="/html/study schedule.html">Study schedule</a>
+    <a href="/html/Add materials.html">Add materials</a>
+    <a href="/html/Performance reports.html">Performance reports</a>
+    <a href="/html/Study helper .html">study helper</a>
+    <a href="/html/Settings.html">Settings</a>
+    <a href="/quize/index.html">quize</a>
+  </div>
+
+  <div class="main-content">
+
+    <div class="calendar">
+      <h3>Interactive calendar</h3>
+      <p>Here you can view study sessions and events.</p>
+
+    </div>
+
+    <div class="tasks">
+      <h3>Today's tasks</h3>
+      <ul class="task-list">
+        <li>Mathematics study session - 10:00 am</li>
+        <li>English study session - 12:00 am</li>
+        <li>Physics study session - 2:00 pm</li>
+        <li>network material review- 4:00 pm</li>
+        <li>Programming material review - 6:00 pm</li>
+        <li>telecommunication material review - 8:00 pm</li>
+      </ul>
+    </div>
+
+    <div class="countdown">
+      <h3>Test countdown timer</h3>
+      <p>The next math test will be on:</p>
+      <p>the next Physics test will be on:</p>
+      <p>the next English test will be on:</p>
+      <p>the next Programming test will be on:</p>
+      <p>the next network test will be on:</p>
+      <p>the next telecommunication test will be on:</p>
+
+      <div class="timer" id="countdown"></div>
+    </div>
+  </div>
+  <script src="./js/dasboard.js"></script>
+  <script src="./Bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

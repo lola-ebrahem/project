@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+<link rel="stylesheet" href="/css/Settings.css">
+<link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dasboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+
+  <h1>Settings</h1>
+  
+  <div class="settings-container">
+
+    <div class="setting-group">
+      <h2>Notification Settings</h2>
+      <label>
+        <input type="checkbox" checked>
+        Enable Email Notifications
+      </label>
+      <label>
+        <input type="checkbox">
+        Enable SMS Notifications
+      </label>
+    </div>
+
+
+    <div class="setting-group">
+      <h2>Account Settings</h2>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username">
+
+      <label for="email">Email Address</label>
+      <input type="text" id="email" placeholder="Enter your email">
+    </div>
+
+ 
+    <div class="setting-group">
+      <h2>Theme Settings</h2>
+      <label for="theme">Select Theme</label>
+      <select id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="purple">Purple</option>
+        <option value="orange">Orange</option>
+      </select>
+    </div>
+
+    <button class="save-btn">Save Changes</button>
+
+  </div>
+    <script src="/js/setting.js"></script>
+
+  <script src=" /Bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

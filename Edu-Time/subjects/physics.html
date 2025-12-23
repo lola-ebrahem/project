@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Quiz</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/quize/index.html">
+  <link rel="stylesheet" href="/quize/select-subject.html">
+  <style>
+    body {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      font-family: "Poppins", sans-serif;
+      padding: 20px;
+    }
+    .quiz-container {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+    .btn-check + label {
+      margin-right: 10px;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .correct {
+      color: #00ff88;
+    }
+    .wrong {
+      color: #ff4b4b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2 class="text-center mb-4">⚡ Physics Quiz ⚡</h2>
+    <form id="quizForm">
+
+      <!-- Question 1 -->
+      <div class="question">
+        <p>1. Ohm's law states that V = I × R</p>
+        <input type="radio" name="q1" value="true"> True<br>
+        <input type="radio" name="q1" value="false"> False
+      </div>
+
+      <!-- Question 2 -->
+      <div class="question">
+        <p>2. The SI unit of electric current is:</p>
+        <input type="radio" name="q2" value="Ampere"> Ampere<br>
+        <input type="radio" name="q2" value="Volt"> Volt<br>
+        <input type="radio" name="q2" value="Ohm"> Ohm
+      </div>
+
+      <!-- Question 3 -->
+      <div class="question">
+        <p>3. Complete: The resistance of a wire increases when its ______ increases.</p>
+        <input type="text" name="q3" placeholder="Your answer here">
+      </div>
+
+      <!-- Question 4 -->
+      <div class="question">
+        <p>4. Electric current is the rate of flow of electrons.</p>
+        <input type="radio" name="q4" value="true"> True<br>
+        <input type="radio" name="q4" value="false"> False
+      </div>
+
+      <!-- Question 5 -->
+      <div class="question">
+        <p>5. The symbol of resistance is:</p>
+        <input type="radio" name="q5" value="Ω"> Ω<br>
+        <input type="radio" name="q5" value="V"> V<br>
+        <input type="radio" name="q5" value="A"> A
+      </div>
+
+      <button type="button" class="btn btn-warning mt-3" onclick="checkAnswers()">Submit Answers 🚀</button>
+    <a href="../quize/index.html" class="btn btn-primary mt-3 w-100">Back to</a>
+
+      <div id="result" class="result"></div>
+    </form>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      let score = 0;
+      const total = 5;
+
+      const answers = {
+        q1: "true",
+        q2: "Ampere",
+        q3: "length",
+        q4: "true",
+        q5: "Ω"
+      };
+
+      for (let key in answers) {
+        const q = document.querySelector(`[name="${key}"]:checked`) || document.querySelector(`[name="${key}"]`);
+        const userAnswer = q?.value?.trim().toLowerCase() || q?.value?.trim() || "";
+        const correctAnswer = answers[key].toLowerCase();
+
+        const questionBox = q?.closest(".question") || document.querySelector(`[name="${key}"]`)?.closest(".question");
+
+        if (userAnswer === correctAnswer) {
+          score++;
+          questionBox.innerHTML += " ✅";
+        } else {
+          questionBox.innerHTML += ` ❌ (Correct: ${answers[key]})`;
+        }
+      }
+
+      document.getElementById("result").innerHTML = `✅ You got <span class="correct">${score}</span> out of <span class="wrong">${total}</span>`;
+    }
+  </script>
+
+</body>
+</html>

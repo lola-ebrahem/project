@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Schedule</title>
+  <link rel="stylesheet" href="/css/study schedule.css">
+  <link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dasboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <h1>Study Schedule</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Subject</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day-header">Monday</td>
+        <td>Mathematics</td>
+        <td>10:00 AM</td>
+        <td>11:30 AM</td>
+        <td>Chapter 4 Revision</td>
+      </tr>
+      <tr>
+        <td class="day-header">Tuesday</td>
+        <td>Physics</td>
+        <td>2:00 PM</td>
+        <td>3:30 PM</td>
+        <td>Lab Experiment Analysis</td>
+      </tr>
+      <tr>
+        <td class="day-header">Wednesday</td>
+        <td>Chemistry</td>
+        <td>9:00 AM</td>
+        <td>10:30 AM</td>
+        <td>Periodic Table Study</td>
+      </tr>
+      <tr>
+        <td class="day-header">Thursday</td>
+        <td>Biology</td>
+        <td>11:00 AM</td>
+        <td>12:30 PM</td>
+        <td>Cell Structures Discussion</td>
+      </tr>
+      <tr>
+        <td class="day-header">Friday</td>
+        <td>History</td>
+        <td>3:00 PM</td>
+        <td>4:00 PM</td>
+        <td>World War II Overview</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a href="/hTML/add new.html" class="add-session-btn">Add New Session</a>
+  <script src="/Bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

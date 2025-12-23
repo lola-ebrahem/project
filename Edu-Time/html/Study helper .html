@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Helper - Diary, Charts & Review Plan</title>
+  <link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--accent:#0d6efd}
+    body{background:#f8f9fa;font-family:Tahoma, Arial, sans-serif}
+    .card{border-radius:12px}
+    .focus-badge{font-weight:700}
+    .theme-toggle{cursor:pointer}
+    .small-muted{font-size:.9rem;color:#666}
+    .diary-entry{border-left:4px solid var(--accent);padding-left:10px}
+    .chart-card{min-height:280px}
+    @media (max-width:576px){.row-cols-sm-1 .col-sm-4{flex:0 0 100%;max-width:100%}}
+  </style>
+</head>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <form class="d-flex me-auto" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+        <ul class="navbar-nav ms my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <br class="d-flex align-items-center mb-4">
+      <h1 class="me-3">Study Helper</h1><br>
+      <div class="small-muted">(A simple platform for note-taking, time graphing, progress tracking, and last week's revision plan.)</div>
+    </div><br>
+
+    <div class="row g-3">
+      <!-- LEFT: Form + Diary -->
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">سجل جلسة مذاكرة</h5>
+            <form id="diaryForm" autocomplete="off">
+              <div class="mb-2">
+                <label class="form-label">المادة</label>
+                <input required type="text" id="subject" class="form-control" placeholder="مثال: Math">
+              </div>
+              <div class="row g-2">
+                <div class="col">
+                  <label class="form-label">التاريخ</label>
+                  <input required type="date" id="date" class="form-control">
+                </div>
+                <div class="col">
+                  <label class="form-label">الساعات</label>
+                  <input required step="0.25" min="0" type="number" id="hours" class="form-control" placeholder="مثال: 1.5">
+                </div>
+              </div>
+              <div class="mt-2">
+                <label class="form-label">ذاكر إيه؟</label>
+                <input type="text" id="studied" class="form-control" placeholder="مثال: Chapter 3 - exercises">
+              </div>
+              <div class="mt-2">
+                <label class="form-label">التركيز: <span id="focusVal">7</span>/10</label>
+                <input type="range" id="focus" min="1" max="10" value="7" class="form-range">
+              </div>
+              <div class="mt-2">
+                <label class="form-label">ملاحظات</label>
+                <textarea id="notes" class="form-control" rows="2" placeholder="ملاحظات سريعة"></textarea>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-primary" id="saveBtn">حفظ الجلسة</button>
+                <button type="button" class="btn btn-outline-secondary" id="clearBtn">مسح الحقول</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">مذكراتك اليومية</h5>
+            <div id="diaryList" class="list-group"></div>
+            <div class="mt-3 d-flex justify-content-between align-items-center">
+              <small class="small-muted">المذكرات محفوظة محليًا (LocalStorage).</small>
+              <div>
+                <button id="exportBtn" class="btn btn-sm btn-outline-success">تصدير JSON</button>
+                <button id="importBtn" class="btn btn-sm btn-outline-primary">استيراد JSON</button>
+                <button id="clearAllBtn" class="btn btn-sm btn-outline-danger">مسح الكل</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Charts + Improvement + Plan -->
+      <div class="col-md-6">
+        <div class="card mb-3 chart-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">الرسم البياني - ساعات المذاكرة حسب المادة</h5>
+              <div>
+                <select id="chartRange" class="form-select form-select-sm">
+                  <option value="thisWeek">الأسبوع الحالي</option>
+                  <option value="lastWeek">الأسبوع الماضي</option>
+                  <option value="all">كل المدة</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="hoursChart" class="mt-3" height="160"></canvas>
+            <div class="mt-3 small-muted">المادة اللي قضيت فيها وقت أكثر تظهر هنا بوضوح.</div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">نسبة التحسن في المادة</h5>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-6">
+                <label class="form-label">اختر مادة</label>
+                <input id="improveSubject" class="form-control" placeholder="اكتب اسم المادة ثم اضغط حساب">
+              </div>
+              <div class="col-sm-6">
+                <button id="calcImprove" class="btn btn-outline-primary w-100">حساب التحسن</button>
+              </div>
+            </div>
+            <div id="improveResult" class="mt-3"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">خطة مراجعة آخر أسبوع قبل الامتحان</h5>
+            <div class="row g-2">
+              <div class="col-md-5">
+                <label class="form-label">المادة</label>
+                <input id="planSubject" class="form-control" placeholder="مثال: Physics">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">تاريخ الامتحان</label>
+                <input type="date" id="examDate" class="form-control">
+              </div>
+              <div class="col-md-3 d-grid">
+                <button id="genPlan" class="btn btn-success">انشاء الخطة</button>
+              </div>
+            </div>
+
+            <div id="planResult" class="mt-3"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="mt-4 text-center small-muted">صنع بواسطة Study Helper · نسخة بسيطة للتجربة</footer>
+  </div>
+
+  <script>
+    // ---------- Utility helpers ----------
+    const STORAGE_KEY = 'study_helper_diary_v1';
+
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+    function loadEntries(){
+      try{
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveEntries(list){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function startOfWeek(date){
+      // week starts Monday
+      const d = new Date(date);
+      const day = (d.getDay() + 6) % 7; // Monday=0
+      d.setDate(d.getDate() - day);
+      d.setHours(0,0,0,0);
+      return d;
+    }
+
+    function endOfWeek(date){
+      const s = startOfWeek(date);
+      const e = new Date(s);
+      e.setDate(e.getDate() + 6);
+      e.setHours(23,59,59,999);
+      return e;
+    }
+
+    // ---------- Diary UI ----------
+    const diaryForm = document.getElementById('diaryForm');
+    const subjectInput = document.getElementById('subject');
+    const dateInput = document.getElementById('date');
+    const hoursInput = document.getElementById('hours');
+    const studiedInput = document.getElementById('studied');
+    const focusInput = document.getElementById('focus');
+    const focusVal = document.getElementById('focusVal');
+    const notesInput = document.getElementById('notes');
+    const diaryList = document.getElementById('diaryList');
+
+    focusInput.addEventListener('input', ()=> focusVal.textContent = focusInput.value);
+
+    function renderDiary(){
+      const items = loadEntries().sort((a,b)=> new Date(b.date)-new Date(a.date));
+      diaryList.innerHTML = '';
+      if(items.length===0){ diaryList.innerHTML = '<div class="text-center small-muted">لا توجد مذكرات بعد</div>'; return; }
+      items.forEach(it=>{
+        const el = document.createElement('div');
+        el.className = 'list-group-item diary-entry mb-2';
+        el.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-bold">${escapeHtml(it.subject)} <span class="small-muted">- ${it.date}</span></div>
+              <div>${escapeHtml(it.studied||'-')}</div>
+            </div>
+            <div class="text-end">
+              <div class="badge bg-light text-dark">${it.hours} س</div>
+              <div class="mt-1 focus-badge">تركيز: ${it.focus}/10</div>
+            </div>
+          </div>
+          <div class="mt-2 small-muted">${escapeHtml(it.notes||'')}</div>
+          <div class="mt-2 text-end">
+            <button class="btn btn-sm btn-outline-danger" data-id="${it.id}" onclick="deleteEntry(event)">حذف</button>
+          </div>
+        `;
+        diaryList.appendChild(el);
+      });
+    }
+
+    function deleteEntry(e){
+      const id = e.currentTarget.getAttribute('data-id');
+      let items = loadEntries().filter(x=>x.id !== id);
+      saveEntries(items);
+      renderDiary(); updateChart();
+    }
+
+    diaryForm.addEventListener('submit',(ev)=>{
+      ev.preventDefault();
+      const today = new Date();
+      const entry = {
+        id: uid(),
+        subject: subjectInput.value.trim() || 'عام',
+        date: dateInput.value || today.toISOString().slice(0,10),
+        hours: Number(hoursInput.value) || 0,
+        studied: studiedInput.value.trim(),
+        focus: Number(focusInput.value) || 5,
+        notes: notesInput.value.trim()
+      };
+      const list = loadEntries(); list.push(entry); saveEntries(list);
+      diaryForm.reset(); focusInput.value=7; focusVal.textContent=7; dateInput.value='';
+      renderDiary(); updateChart();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click',()=>{
+      diaryForm.reset(); focusInput.value=7; focusVal.textContent=7; dateInput.value='';
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click',()=>{
+      if(!confirm('هل أنت متأكدة من مسح كل المذكرات؟')) return;
+      localStorage.removeItem(STORAGE_KEY); renderDiary(); updateChart();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click',()=>{
+      const data = loadEntries();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'study_diary.json'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importBtn').addEventListener('click',()=>{
+      const inp = document.createElement('input'); inp.type='file'; inp.accept='application/json';
+      inp.onchange = ()=>{
+        const file = inp.files[0]; if(!file) return;
+        const reader = new FileReader();
+        reader.onload = ()=>{
+          try{ const json = JSON.parse(reader.result); if(Array.isArray(json)){ saveEntries(json); renderDiary(); updateChart(); alert('تم الاستيراد'); } else alert('الملف غير مناسب'); }
+          catch(e){ alert('حدث خطأ في قراءة الملف'); }
+        };
+        reader.readAsText(file);
+      };
+      inp.click();
+    });
+
+    // ---------- Chart ----------
+    const ctx = document.getElementById('hoursChart');
+    let hoursChart = null;
+
+    function aggregateBySubject(range='thisWeek'){
+      const items = loadEntries();
+      let filtered = items;
+      const today = new Date();
+      if(range === 'thisWeek'){
+        const s = startOfWeek(today), e = endOfWeek(today);
+        filtered = items.filter(it=>{ const d = new Date(it.date); return d>=s && d<=e; });
+      }else if(range === 'lastWeek'){
+        const lastWeekDate = new Date(); lastWeekDate.setDate(lastWeekDate.getDate()-7);
+        const s = startOfWeek(lastWeekDate), e = endOfWeek(lastWeekDate);
+        filtered = items.filter(it=>{ const d = new Date(it.date); return d>=s && d<=e; });
+      }
+      const map = {};
+      filtered.forEach(it=>{ map[it.subject] = (map[it.subject]||0) + (Number(it.hours)||0); });
+      return map;
+    }
+
+    function updateChart(){
+      const range = document.getElementById('chartRange').value;
+      const map = aggregateBySubject(range);
+      const labels = Object.keys(map);
+      const data = labels.map(l=>map[l]);
+      if(!hoursChart){
+        hoursChart = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets:[{ label: 'ساعات', data }] },
+          options: { indexAxis: 'y', responsive:true, plugins:{legend:{display:false}} }
+        });
+      }else{
+        hoursChart.data.labels = labels; hoursChart.data.datasets[0].data = data; hoursChart.update();
+      }
+    }
+
+    document.getElementById('chartRange').addEventListener('change', updateChart);
+
+    // ---------- Improvement calc ----------
+    document.getElementById('calcImprove').addEventListener('click', ()=>{
+      const subject = document.getElementById('improveSubject').value.trim();
+      if(!subject){ alert('اكتب اسم المادة'); return; }
+      const items = loadEntries();
+      // sum this week vs last week
+      const today = new Date();
+      const thisS = startOfWeek(today), thisE = endOfWeek(today);
+      const last = new Date(); last.setDate(last.getDate()-7);
+      const lastS = startOfWeek(last), lastE = endOfWeek(last);
+
+      const thisSum = items.filter(it=>it.subject===subject && new Date(it.date)>=thisS && new Date(it.date)<=thisE).reduce((s,i)=>s+(Number(i.hours)||0),0);
+      const lastSum = items.filter(it=>it.subject===subject && new Date(it.date)>=lastS && new Date(it.date)<=lastE).reduce((s,i)=>s+(Number(i.hours)||0),0);
+
+      const el = document.getElementById('improveResult');
+      if(lastSum === 0 && thisSum === 0){ el.innerHTML = `<div class="small-muted">لا توجد بيانات كافية للمادة ${escapeHtml(subject)}</div>`; return; }
+      if(lastSum === 0){ el.innerHTML = `<div class="alert alert-info">أول تسجيل للمادة هذا الأسبوع: ${thisSum} ساعة — بداية جيدة!</div>`; return; }
+      const diff = thisSum - lastSum;
+      const perc = Math.round((diff / lastSum) * 100);
+      let msg = '';
+      if(perc > 0) msg = `<div class="alert alert-success">تحسّن ${perc}% مقارنة بالأسبوع الماضي (${lastSum} س → ${thisSum} س)</div>`;
+      else if(perc === 0) msg = `<div class="alert alert-warning">ثبات: نفس عدد الساعات (${thisSum} س)</div>`;
+      else msg = `<div class="alert alert-danger">انخفاض ${Math.abs(perc)}% مقارنة بالأسبوع الماضي (${lastSum} س → ${thisSum} س)</div>`;
+      el.innerHTML = msg;
+    });
+
+    // ---------- Plan generator (last week before exam) ----------
+    document.getElementById('genPlan').addEventListener('click', ()=>{
+      const subject = document.getElementById('planSubject').value.trim();
+      const exam = document.getElementById('examDate').value;
+      if(!subject || !exam){ alert('اكمل اسم المادة وتاريخ الامتحان'); return; }
+      const examDate = new Date(exam);
+      const today = new Date();
+      // if exam is less than 1 day away, show message
+      const diffDays = Math.ceil((examDate - today)/(1000*60*60*24));
+      if(diffDays < 0){ alert('تاريخ الامتحان في الماضي'); return; }
+
+      // We'll generate plan for the last 7 days before exam (including exam day)
+      const planDays = 7;
+      const plan = [];
+      // Simple heuristic: mix of review, practice, mock exam, light review
+      const templates = [
+        'مراجعة شاملة لملخصات المادة',
+        'حل أسئلة وتمارين من الفصول المهمة',
+        'مراجعة النقاط الضعيفة والتركيز عليها',
+        'حل امتحان سابق/كويز شامل',
+        'مراجعة سريعة للمعادلات/القوانين الأساسية',
+        'جلسة مراجعة أخيرة + تنظيم أوراق الملخصات',
+        'مراجعة خفيفة ونوم مبكر'
+      ];
+
+      for(let i=planDays-1;i>=0;i--){
+        const day = new Date(examDate); day.setDate(examDate.getDate()-i);
+        const title = templates[(planDays-1-i) % templates.length];
+        plan.push({date: day.toISOString().slice(0,10), task: title});
+      }
+
+      // render
+      const container = document.getElementById('planResult');
+      let html = `<h6>خطة المراجعة للمادة: ${escapeHtml(subject)}</h6><ul class="list-group mt-2">`;
+      plan.forEach(p=>{
+        html += `<li class="list-group-item d-flex justify-content-between align-items-start"><div><div class="fw-bold">${p.date}</div><div>${escapeHtml(p.task)}</div></div><div class="badge bg-light text-dark">${p.date === (new Date().toISOString().slice(0,10)) ? 'اليوم' : ''}</div></li>`;
+      });
+      html += `</ul>`;
+      container.innerHTML = html;
+    });
+
+    // ---------- small helpers ----------
+    function escapeHtml(text){ if(!text && text !== 0) return ''; return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // initial load
+    (function init(){
+      // set default date field to today
+      dateInput.value = '';
+      renderDiary(); updateChart();
+    })();
+
+  </script>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="/Bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

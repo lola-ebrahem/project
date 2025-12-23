@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/css/sign in.log in.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/Bootstrap/bootstrap.min.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/html/dashboard.html">Dasboard</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/html/about.html" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">About </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">sign in</a></li>
+              <li><a class="dropdown-item" href="/html/sign in,log in.html">log in</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/html/Features.html">Features</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/html/contact.html">contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <div class="container" id="container">
+    <div class="form-container sign-up">
+      <form>
+
+        <h4>Create Account</h4>
+        <div class="social-icons">
+          <a href="https://accounts.google.com" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="https://www.facebook.com" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.github.com" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="name">
+          <input type="text" placeholder="First name" required>
+          <input type="text" placeholder="secound name" required>
+        </div>
+
+        <input type="email" placeholder="Mobile number or email address" required>
+        <div class="name">
+          <input type="password" placeholder="your password" required>
+          <input type="password" placeholder="re-enter your password" required>
+        </div>
+        <label style="margin: 5px;">Birthday</label>
+        <input type="date" required>
+        <div style="display: flex; justify-content: space-evenly; width: 60%; margin-top: 10px;">
+          <input type="radio" name="gender" value="female" required>
+          <label style="margin-top: 5px;">Female</label>
+          <input type="radio" name="gender" value="male" required>
+          <label style="margin-top: 5px;">Male</label>
+        </div>
+        <label style="margin-top: 10px;">Register as:</label>
+        <select required
+          style="margin-top: 5px; padding: 8px; border-radius: 10px; border: 1px solid #ccc; width: 80%;">
+          <option value="" disabled selected>Choose your role</option>
+          <option value="student">Student</option>
+          <option value="parent">Parent</option>
+        </select>
+        <button type="submit">Sign Up</button>
+        <small style="margin-top:15px;">thanks for your sign❤🥰</small>
+      </form>
+    </div>
+    <div class="form-container sign-in">
+      <form>
+        <h1>log in</h1>
+        <div class="social-icons">
+          <a href="https://accounts.google.com" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="https://www.facebook.com" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.github.com" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <span>or use your email password</span>
+        <input type="name" placeholder="name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <a href="#">Forget Your Password?</a>
+        <button>log in</button>
+        <div class="back">
+          <a href="index.html">back to homepage</a>
+        </div>
+      </form>
+    </div>
+    <div class="toggle-container">
+      <div class="toggle">
+        <div class="toggle-panel toggle-left">
+          <h1>Welcome Back!</h1>
+          <p>Enter your personal details to use all of site features</p>
+          <button class="hidden" id="login">log In</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+          <h1>Hello, Friend!</h1>
+          <p>Register with your personal details to use all of site features</p>
+          <button class="hidden" id="register">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/Bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/sign in.log in.js"></script>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const role = document.getElementById("roleSelect").value;
+
+      if (role === "parent") {
+        window.location.href = "/quize/index.html";
+      } else if (role === "student") {
+        window.location.href = "/html/student.html";
+      } else {
+        alert("Please choose your role!");
+      }
+    });
+  </script>
+</body>
+
+</html>
